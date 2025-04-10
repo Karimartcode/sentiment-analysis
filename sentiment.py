@@ -30,3 +30,12 @@ def preprocess_dataset(df, text_col):
     df[text_col] = df[text_col].apply(clean_text)
     df = df[df[text_col].str.len() > 0]
     return df.reset_index(drop=True)
+
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+def vectorize(train_texts, test_texts, max_features=5000):
+    vectorizer = TfidfVectorizer(max_features=max_features, stop_words='english')
+    X_train = vectorizer.fit_transform(train_texts)
+    X_test = vectorizer.transform(test_texts)
+    return X_train, X_test, vectorizer
