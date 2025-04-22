@@ -39,3 +39,11 @@ def vectorize(train_texts, test_texts, max_features=5000):
     X_train = vectorizer.fit_transform(train_texts)
     X_test = vectorizer.transform(test_texts)
     return X_train, X_test, vectorizer
+
+
+from sklearn.model_selection import train_test_split
+
+def split_data(df, text_col, label_col, test_size=0.2):
+    X = df[text_col].values
+    y = df[label_col].values
+    return train_test_split(X, y, test_size=test_size, random_state=42, stratify=y)
