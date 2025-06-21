@@ -47,3 +47,11 @@ def split_data(df, text_col, label_col, test_size=0.2):
     X = df[text_col].values
     y = df[label_col].values
     return train_test_split(X, y, test_size=test_size, random_state=42, stratify=y)
+
+
+from sklearn.naive_bayes import MultinomialNB
+
+def train_naive_bayes(X_train, y_train):
+    model = MultinomialNB()
+    model.fit(X_train, y_train)
+    return model
