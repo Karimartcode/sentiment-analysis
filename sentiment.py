@@ -63,3 +63,20 @@ def train_logistic_regression(X_train, y_train):
     model = LogisticRegression(max_iter=1000, random_state=42)
     model.fit(X_train, y_train)
     return model
+
+
+import numpy as np
+from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
+
+def evaluate(y_true, y_pred, average='binary'):
+    pos_label = None
+    if average == 'binary':
+        labels = list(set(y_true))
+        if len(labels) == 2:
+            pos_label = labels[0]
+    return {
+        "accuracy": accuracy_score(y_true, y_pred),
+        "precision": precision_score(y_true, y_pred, average='weighted', zero_division=0),
+        "recall": recall_score(y_true, y_pred, average='weighted', zero_division=0),
+        "f1": f1_score(y_true, y_pred, average='weighted', zero_division=0)
+    }
