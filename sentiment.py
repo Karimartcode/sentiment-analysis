@@ -80,3 +80,29 @@ def evaluate(y_true, y_pred, average='binary'):
         "recall": recall_score(y_true, y_pred, average='weighted', zero_division=0),
         "f1": f1_score(y_true, y_pred, average='weighted', zero_division=0)
     }
+
+
+from sklearn.metrics import confusion_matrix as sk_confusion_matrix
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+
+def plot_confusion_matrix(y_true, y_pred, labels=None, filename="confusion_matrix.png"):
+    cm = sk_confusion_matrix(y_true, y_pred)
+    fig, ax = plt.subplots(figsize=(6, 5))
+    im = ax.imshow(cm, cmap='Blues')
+    if labels:
+        ax.set_xticks(range(len(labels)))
+        ax.set_yticks(range(len(labels)))
+        ax.set_xticklabels(labels, rotation=45)
+        ax.set_yticklabels(labels)
+    for i in range(cm.shape[0]):
+        for j in range(cm.shape[1]):
+            ax.text(j, i, str(cm[i][j]), ha='center', va='center')
+    plt.xlabel("Predicted")
+    plt.ylabel("Actual")
+    plt.colorbar(im)
+    plt.tight_layout()
+    plt.savefig(filename)
+    plt.close()
