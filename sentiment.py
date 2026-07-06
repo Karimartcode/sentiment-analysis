@@ -106,3 +106,22 @@ def plot_confusion_matrix(y_true, y_pred, labels=None, filename="confusion_matri
     plt.tight_layout()
     plt.savefig(filename)
     plt.close()
+
+
+import pickle
+
+def save_model(model, vectorizer, filepath):
+    with open(filepath, 'wb') as f:
+        pickle.dump({"model": model, "vectorizer": vectorizer}, f)
+
+
+def load_model(filepath):
+    with open(filepath, 'rb') as f:
+        data = pickle.load(f)
+    return data["model"], data["vectorizer"]
+
+
+def predict_text(text, model, vectorizer):
+    cleaned = clean_text(text)
+    vec = vectorizer.transform([cleaned])
+    return model.predict(vec)[0]
